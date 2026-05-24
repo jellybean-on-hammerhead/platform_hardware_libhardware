@@ -865,6 +865,16 @@ struct sensor_t {
      */
     int32_t         minDelay;
 
+
+
+ /* number of events reserved for this sensor in the batch mode FIFO.
+     * If there is a dedicated FIFO for this sensor, then this is the
+     * size of this FIFO. If the FIFO is shared with other sensors,
+     * this is the size reserved for that sensor and it can be zero.
+     */
+    uint32_t        fifoReservedEventCount;
+
+
     /* reserved fields, must be zero */
     void*           reserved[8];
 };
