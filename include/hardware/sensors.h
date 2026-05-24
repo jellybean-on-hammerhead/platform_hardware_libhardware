@@ -875,6 +875,13 @@ struct sensor_t {
     uint32_t        fifoReservedEventCount;
 
 
+   /* maximum number of events of this sensor that could be batched.
+     * This is especially relevant when the FIFO is shared between
+     * several sensors; this value is then set to the size of that FIFO.
+     */
+    uint32_t        fifoMaxEventCount;
+
+
     /* reserved fields, must be zero */
     void*           reserved[8];
 };
